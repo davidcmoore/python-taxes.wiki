@@ -1,4 +1,3 @@
-# python-taxes
 Python code for computing Federal and CA state taxes
 # Introduction
 The repository contains 3 subdirectories: `2012`, `2013`, `2014est` with code for computing tax returns for those years. 2014 is only an estimate--it uses a copy of the 2013 forms but with updated brackets based on the numbers the IRS has already released.
