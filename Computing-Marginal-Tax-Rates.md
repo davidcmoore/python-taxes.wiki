@@ -1,4 +1,11 @@
-Using python-taxes, you can compute real marginal tax rates on both ordinary income and long-term capital gains. The examples below estimated for tax year 2014 were generated with [2014est/example_marginal_rates_joint.py](https://github.com/davidcmoore/python-taxes/blob/master/2014est/example_marginal_rates_joint.py) and [2014est/example_marginal_rates_single.py](https://github.com/davidcmoore/python-taxes/blob/master/2014est/example_marginal_rates_single.py)
+Using python-taxes, you can compute real marginal tax rates on both ordinary income and long-term capital gains. The examples below estimated for tax year 2014 were generated with [2014est/example_marginal_rates_joint.py](https://github.com/davidcmoore/python-taxes/blob/master/2014est/example_marginal_rates_joint.py) and [2014est/example_marginal_rates_single.py](https://github.com/davidcmoore/python-taxes/blob/master/2014est/example_marginal_rates_single.py).
+
+For these plots, I am making the following assumptions:
+* No dependents.
+* Income is entirely from wages, and for the joint return, exactly half these wages are earned by each spouse.
+* State tax is being paid at an effective rate of 9% on the income.
+
+The payroll tax (social security and medicare) is not included in the computed marginal rates although I do include the "Additional Medicare Tax" in these rates.
 
 [[images/marginal_joint.png]]
 
