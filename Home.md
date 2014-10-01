@@ -16,6 +16,7 @@ For the 2013 and 2014 tax years, I have implemented the following tax forms:
 * Form 8606, Nondeductible IRAs
 * Form 8959, Additional Medicare Tax
 * Form 8960, Net Investment Income Tax
+* California Form 540 and Schedules CA and P
 
 This code does not provide you a lot of help in knowing what inputs you need to provide. In some cases, parts of a form may be left unimplemented. I try to `assert()` in these cases when possible so you'll know when you hit it. For example, a lot of the logic for "married filing separately" is not fully implemented.
 
