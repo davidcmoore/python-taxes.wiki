@@ -1,4 +1,4 @@
-Using python-taxes, you can compute real marginal tax rates on both ordinary income and long-term capital gains. The examples below estimated for tax year 2014 were generated with [2014est/example_marginal_rates_joint.py](https://github.com/davidcmoore/python-taxes/blob/master/2014est/example_marginal_rates_joint.py) and [2014est/example_marginal_rates_single.py](https://github.com/davidcmoore/python-taxes/blob/master/2014est/example_marginal_rates_single.py).
+Using python-taxes, you can compute real marginal tax rates on both ordinary income and long-term capital gains. The marginal rate is the rate of tax you would pay on an additional dollar of income. The examples below estimated for tax year 2014 were generated with [2014est/example_marginal_rates_joint.py](https://github.com/davidcmoore/python-taxes/blob/master/2014est/example_marginal_rates_joint.py) and [2014est/example_marginal_rates_single.py](https://github.com/davidcmoore/python-taxes/blob/master/2014est/example_marginal_rates_single.py).
 
 For these plots, I am making the following assumptions:
 * No dependents.
