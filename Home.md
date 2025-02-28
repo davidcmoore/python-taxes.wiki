@@ -1,21 +1,23 @@
 Python code for computing Federal and CA state taxes
 # Introduction
-The [repository](https://github.com/davidcmoore/python-taxes) contains 3 subdirectories: `2012`, `2013`, `2014est` with code for computing tax returns for those years. 2014 is only an estimate--it uses a copy of the 2013 forms but with updated brackets based on the numbers the IRS has already released.
+The [repository](https://github.com/davidcmoore/python-taxes) contains a subdirectory each tax year with code for computing tax returns for those years.
 
 *Disclaimer: This code comes with no warranty. It will probably not work
-for your tax return or specific circumstances without modification. If you
-rely on this, you will probably be audited by the IRS. I am not a tax
-accountant.*
+for your tax return or specific circumstances without modification. I am not a tax
+accountant and this is not tax advice.*
 
-For the 2013 and 2014 tax years, I have implemented the following tax forms:
-* Form 1040 and Schedules A, D, and SE
+As of 2024, I have implemented the following tax forms:
+* Form 1040 and Schedules 1, 2, 3, A, D, and SE
   * Schedule B (Interest and Ordinary Dividends) should be filled in manually and its totals entered as `taxable_interest` and `dividends` in the inputs dictionary.
   * Schedule C (Profit or Loss From Business), if necessary, should be filled in manually and its net profit or loss entered as `business_income` in the inputs dictionary.
 * Form 2441, Child and Dependent Care Expenses
 * Form 6251, Alternative Minimum Tax
 * Form 8606, Nondeductible IRAs
+* Form 8801, Credit for Prior Year Minimum Tax (this has two parts, one for the previous year and one for the current year)
+* Form 8812, Credits for Qualifying Children and Other Dependents
 * Form 8959, Additional Medicare Tax
 * Form 8960, Net Investment Income Tax
+* Form 8995-A (partial support), Qualified Business Income Deduction
 * California Form 540 and Schedules CA and P
 
 This code does not provide you a lot of help in knowing what inputs you need to provide. In some cases, parts of a form may be left unimplemented. I try to `assert()` in these cases when possible so you'll know when you hit it. For example, a lot of the logic for "married filing separately" is not fully implemented.
@@ -73,9 +75,9 @@ print('')
 ca = CA540(inputs, f)
 ca.printAllForms()
 ```
-The structure of this is pretty simple: You list relevant inputs to your tax return in a dictionary. The keys have predefined meanings for various types of income and withholding. You can also enter a row directly in a form, as we do here for Schedule A line 16 for charitable contributions.
+The structure of this is pretty simple: You list relevant inputs to your tax return in a dictionary. The keys have predefined meanings for various types of income and withholding. **You can also enter a row directly in a form, as we do here for Schedule A line 16 for charitable contributions.** This method is used for items without a dedicated dictionary key (e.g. IRA distributions, itemized deductions, IRA conversions, dependent care expenses, etc.). You'll need to know the form and row number. However, the software will do the remaining math for you.
 
-Then, the tax return itself is computed by instantiating the `F1040` class with the inputs. The results are printed, and then we can do the same thing for the state taxes by instantiating `CA540`. Note that the state taxes use both the inputs dictionary and Form 1040 as its input.
+The tax return itself is computed by instantiating the `F1040` class with the inputs. The results are printed, and then we can do the same thing for the state taxes by instantiating `CA540`. Note that the state taxes use both the inputs dictionary and Form 1040 as its input.
 
 After running this, we get a copy of the tax return as plain text which can be transcribed into the real tax forms:
 ```
